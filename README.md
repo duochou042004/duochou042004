@@ -117,14 +117,6 @@ A chat app where every message, edit and reaction arrives **instantly**, pushed 
   </tr>
 </table>
 
-#### More projects
-
-| | Project | What it is | Stack |
-|:-:|---|---|---|
-| ☔ | [**Downpour**](https://github.com/duochou042004/downpour) | A protocol-aware, crash-safe download engine for Linux and Windows: adaptive HTTP/2 and HTTP/3 scheduling, resume and crash-safe storage, 18 ADRs | Rust |
-| 🌦️ | [**Weather-Vietnam**](https://github.com/duochou042004/Weather-Vietnam) | A weather app for Vietnamese cities | Expo (React Native), TypeScript |
-| 🐉 | [**kali-setup**](https://github.com/duochou042004/kali-setup) | A one-line installer that sets up a developer workstation on Kali, Ubuntu or Debian | Bash |
-
 ## 🧭 Journey
 
 <img src="assets/timeline.svg" width="100%" alt="Journey: 2022, started a B.Eng. in IT at the University of Transport Ho Chi Minh City. December 2025, mobile development intern at IriTech. May 2026, Coffee POS. September 2026, ENG-LMS. 2026, B.Eng. curriculum complete with GPA 3.33 out of 4.0. Now, open to fresher backend and full-stack roles."/>
