@@ -62,3 +62,7 @@ owner does.
   illustration; Journey shows only the timeline (`250a69b`). Checks run
   `47142454644` green; live profile: 39 images, 0 broken, readable at 375 px
   (the illustration itself is small there; see GOTCHAS.md).
+- 2026-12-03: B1 redesign after owner review (D10): full-width 1000 × 300
+  scene of the owner's own work above the text (`77e2932`). Checks run
+  `47153028423` green; live: 39 images, 0 broken, the 1000 × 300 asset
+  served, no sideways scroll at 375 px (image about 265 px wide there).

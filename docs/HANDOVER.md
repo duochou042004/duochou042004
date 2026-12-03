@@ -30,6 +30,9 @@ Live at <https://github.com/duochou042004>, from top to bottom:
 - **B1 live check, 2026-12-03** (commit `250a69b`): 39 images, 0 broken; the
   Experience section sits between Tech stack and Featured projects; the
   `#-how-i-work` anchor still resolves; no horizontal scroll at 375 px.
+- **Experience redesign live check, 2026-12-03** (commit `77e2932`, D10):
+  39 images, 0 broken; the new 1000 × 300 asset is served; no sideways scroll
+  at 375 px.
 - **Workflow runs** (`gh run list --workflow profile-cards.yml`):
   - success since commit `703938f`;
   - the latest at handover is run `47098834863` (success);
