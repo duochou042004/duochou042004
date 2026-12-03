@@ -1,0 +1,45 @@
+name: Profile cards
+
+# Regenerates the stats and languages cards shown in README.md and publishes
+# them to the `output` branch, which the README links to.
+
+on:
+  schedule:
+    - cron: "17 0 * * *" # daily, 07:17 in Ho Chi Minh City
+  push:
+    branches: [main]
+    paths:
+      - scripts/generate_cards.py
+      - .github/workflows/profile-cards.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Generate cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/generate_cards.py "${{ github.repository_owner }}" dist
+
+      - name: Publish to the output branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist
+          git init -q -b output
+          git add .
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "chore: update profile cards"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
