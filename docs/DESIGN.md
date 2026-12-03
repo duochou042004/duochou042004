@@ -21,10 +21,10 @@ started it, and every illustration now follows the same look. The goal is
 - **Motifs.** The terminal prompt `duong@github:~$ <command>` (`prompt()`), the
   macOS-style window bar (`chrome()`) and the blinking `█` cursor.
 - **Sizes:**
-  - full-width panels are **1000 px wide** (banner 260 tall, timeline 246,
-    workflow 272, footer 190, tech stack 548);
-  - project and experience illustrations are **480 × 250** (`HERO_W`, `HERO_H`),
-    shown two per row in a table.
+  - full-width panels are **1000 px wide** (banner 260 tall, experience 300,
+    timeline 246, workflow 272, footer 190, tech stack 548);
+  - project illustrations are **480 × 250** (`HERO_W`, `HERO_H`), shown two
+    per row in a table.
   - Text smaller than ~10 px becomes unreadable once the 480 px heroes are scaled
     down to a column, so keep it at 10 px or above.
 - **Icons:**
@@ -46,18 +46,24 @@ started it, and every illustration now follows the same look. The goal is
      `opacity="1"`;
    - `check_assets.py` fails on `<text opacity="0">`, and on any group of text
      layers where none is visible.
-   - A purely decorative effect with no text (the experience card's scan line)
-     may start at `opacity="0"`, as long as the static frame reads as complete
-     without it.
+   - A purely decorative effect with no text (the experience card's capture
+     rings, tap ripple and test scans) may start at `opacity="0"`, as long as
+     the static frame reads as complete without it.
    - **Story loops** (`hero_experience()` is the model): give every moving part
      the same duration and the same negative delay, make the base attributes
-     the end state ("Match ✓", full bar), and pick the delay so the loop starts
-     inside that end state's hold. Static renderers and the first animated
-     frame then show the same scene, and the parts stay in sync.
-   - **Swapping two text layers** (Scanning… → Match): give both `<g>` the same
-     `class` (the checker groups layers by the exact class string) and pick
-     each one's keyframes with an inline `style="animation-name: …"`. Let the
-     fades overlap, or there is a moment with neither layer visible.
+     the end state ("Verified", every call lit, every device checked), and pick
+     the delay so the loop starts inside that end state's hold. Static
+     renderers and the first animated frame then show the same scene, and the
+     parts stay in sync. Ambient loops (link pulses, the tile wave) can run on
+     their own shorter cycles.
+   - **Swapping text layers** (the phone's three screens): give every `<g>` the
+     same `class` (the checker groups layers by the exact class string) and
+     pick each one's keyframes with an inline `style="animation-name: …"`. Let
+     the fades overlap, or there is a moment with no layer visible. Screen
+     changes use Material's shared-axis transition: fade plus a ~24 px slide,
+     easing `cubic-bezier(.2, 0, 0, 1)`.
+   - **Show the owner's own work** (D10). An illustration of a job shows what
+     the owner did there, not the employer's core technology.
 2. **`@media (prefers-reduced-motion: reduce)` turns everything off.** It is in
    `BASE_CSS`, so every `panel()` gets it automatically.
 3. **Pure CSS keyframes inside the SVG.** No SMIL, no script, no external CSS.
@@ -82,6 +88,9 @@ started it, and every illustration now follows the same look. The goal is
 - English, with British spelling ("licence", "programme"). Plain and concrete:
   say what the thing does, avoid hype words. "Xin chào" in the intro is the one
   Vietnamese touch, and it is intentional.
+- Experience uses a one-column `<table>` with two rows: the full-width
+  illustration on top, then the role, dates, bullets and badges. It stays
+  readable on a phone, unlike a side-by-side split.
 - Featured projects use a 2×2 `<table>`. Each cell contains:
   - the illustration (linked to the repo);
   - an `###` title link;

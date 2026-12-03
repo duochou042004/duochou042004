@@ -28,7 +28,7 @@ this list before touching the SVGs or the workflows.
 - `check()` positions its path with `transform="translate(…) scale(…)"`.
 - Animating `transform` on that same path (a pop) throws the attribute away,
   and the check jumps to the canvas origin.
-- **Fix:** wrap it in a `<g>` and animate the group (the experience card's `.tick`).
+- **Fix:** wrap it in a `<g>` and animate the group (the experience card's `.ok0`–`.ok2` checks).
 
 **Multi-path icons need every path.** The Octicon `eye-24` has two `<path>`s.
 Taking only the first showed a lone dot. Use `all_paths()` for Octicons.
@@ -80,9 +80,16 @@ was fixed in commit `703938f`. The failure in the run history is expected.
 root.** `.gitignore` covers it; don't commit it.
 
 **At phone width the two-column tables get small.** On a 375 px screen, an
-illustration in a 45–50 % cell is about 125–160 px wide, so its smallest
-text is no longer legible. The README text beside it stays readable. This is
-accepted for now; if the owner wants it, the fix is a stacked layout.
+illustration in a 50 % cell is about 150 px wide, so its smallest text is no
+longer legible. The README text beside it stays readable. The Featured
+projects grid still has this; Experience was fixed with a stacked layout
+(full-width image, text below; the image is about 315 px wide on a phone).
+
+**`stroke-dashoffset` pulses need each path's own length.** The light pulses
+on curved links are a short dash (`stroke-dasharray="10 L"`) whose offset runs
+from 10 to −L. A shared keyframe across paths of different lengths stops some
+pulses early or late. `hero_experience()` computes each Bézier's length and
+gives every link its own keyframes.
 
 **The old username.**
 - The owner renamed `tduo1404pty1802` → `duochou042004`.

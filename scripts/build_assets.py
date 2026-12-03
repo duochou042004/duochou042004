@@ -498,105 +498,242 @@ def hero_parking() -> str:
 
 
 def hero_experience() -> str:
-    """Internship: a generic Android phone capturing an iris, ending in a match.
+    """Internship: the owner's part, told in pictures. The toolchain and the iris SDK
+    feed an Android app; the app runs its verify flow on a phone; the build goes out
+    to real devices.
 
-    No employer branding and nothing modelled on the real app (AGENTS.md, D7).
-    One 8 s story loop shared by every moving part: the focus rings close in,
-    the scan line sweeps, the bar fills, then the chip turns to a green match.
-    The base attributes are that success state, and the shared negative delay
-    (-5.6 s = 70 %) starts the loop inside the success hold, so static
-    renderers and the first animated frame show the same complete scene.
+    The owner built an Android app and integrated the company's iris SDK into it,
+    so the scene shows the app side only, never recognition internals (D7, D10).
+    The section's text sits under the image, so the image carries almost no words.
+
+    * background: the banner's tile grid, faint, with a slow light wave;
+    * left: Java, Android, Android Studio and Git icons plus an "iris SDK" pill,
+      joined to the phone by curved links with pulses flowing in (ambient);
+    * centre: the app goes "Scan iris" → capturing → "Verified" with Material's
+      shared-axis transition (fade + small slide, standard easing); its step bar
+      advances, and soft rings spread from the viewfinder while it captures;
+    * around the phone: four integration calls light up as the flow reaches them;
+    * right: after "Verified", pulses carry the build to three devices; a test
+      scan sweeps each screen and a check pops ("tested on real devices").
+
+    One 10 s story loop; base attributes are the final state ("Verified", every
+    call lit, every device checked) and the shared delay of -8 s (80 %) starts
+    inside that hold.
     """
-    W = HERO_W
-    cx, cy = 96, 122          # iris centre on the phone screen
-    loop = "8s ease-in-out -5.6s infinite"
-    spokes = "".join(
-        f'<line x1="{cx + 7.5 * dx:.2f}" y1="{cy + 7.5 * dy:.2f}" x2="{cx + 15 * dx:.2f}" y2="{cy + 15 * dy:.2f}"/>'
-        for dx, dy in ((math.cos(a), math.sin(a)) for a in (i * math.pi / 8 for i in range(16))))
-    corners = (f'<path d="M52 104 v-10 h12"/><path d="M128 94 h12 v10"/>'
-               f'<path d="M140 140 v10 h-12"/><path d="M64 150 h-12 v-10"/>')
+    W, H = 1000, 300
+    T, D = 10, -8
+    ease = "cubic-bezier(.2, 0, 0, 1)"          # Material 3 "standard" easing
+    loop = f"{T}s {ease} {D}s infinite"
+    css, defs = [], []
+
+    def kf(name, stops):
+        return f"@keyframes {name} {{ " + " ".join(f"{k} {{ {v} }}" for k, v in stops) + " }"
+
+    def bezier(p0, p1, p2, p3):
+        d = f"M{p0[0]} {p0[1]} C{p1[0]} {p1[1]} {p2[0]} {p2[1]} {p3[0]} {p3[1]}"
+        pts = [tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * e
+                     for a, b, c, e in zip(p0, p1, p2, p3)) for t in (i / 100 for i in range(101))]
+        return d, sum(math.dist(pts[i], pts[i + 1]) for i in range(100))
+
+    def eye_outline(cx, cy, s, color, width=2):
+        return (f'<path d="M{cx - s} {cy} Q{cx} {cy - s} {cx + s} {cy} Q{cx} {cy + s} {cx - s} {cy} Z" fill="none" '
+                f'stroke="{color}" stroke-width="{width}"/><circle cx="{cx}" cy="{cy}" r="{s * .32:.1f}" fill="none" '
+                f'stroke="{color}" stroke-width="{width}"/>')
+
+    # ---- phone -------------------------------------------------------------------------
+    px, py, pw, ph = 432, 42, 136, 240
+    sx, sy, sw, sh = px + 7, py + 8, pw - 14, ph - 16
+    mid, vy, vr = px + pw / 2, py + 8 + 112, 38          # viewfinder centre and radius
+    ring_c = 2 * math.pi * vr
+
+    def screen(anim, inner, visible):
+        return (f'<g class="scr" style="animation-name: {anim}"{"" if visible else " opacity=\"0\""}>'
+                f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{C["bg1"]}"/>{inner}</g>')
+
+    corners = "".join(f'<path d="M{mid + dx * (vr + 8)} {vy + dy * (vr + 8 - 10)} v{dy * 10} h{-dx * 10}" fill="none" '
+                      f'stroke="{C["soft"]}" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>'
+                      for dx in (-1, 1) for dy in (-1, 1))
+    photo_eye = (f'<path d="M{mid - 27} {vy} Q{mid} {vy - 25} {mid + 27} {vy} Q{mid} {vy + 25} {mid - 27} {vy} Z" '
+                 f'fill="#454c55" stroke="{C["muted"]}" stroke-width="1.2"/>'
+                 f'<circle cx="{mid}" cy="{vy}" r="10" fill="#6e7681"/><circle cx="{mid}" cy="{vy}" r="4" fill="#05070a"/>'
+                 f'<circle cx="{mid + 2}" cy="{vy - 2}" r="1.4" fill="#fff"/>')
+    ty, by = sy + 172, sy + 182                            # hint text, button
+    a = screen("sA", f"""
+    <circle cx="{mid}" cy="{vy}" r="{vr}" fill="{C['blue']}" fill-opacity=".08" stroke="{C['blue']}" stroke-opacity=".5" stroke-dasharray="4 5"/>
+    {eye_outline(mid, vy, 21, C['blue'], 2.2)}
+    <text class="sans" x="{mid}" y="{ty}" font-size="10.5" fill="{C['muted']}" text-anchor="middle">Look at the camera</text>
+    <rect x="{mid - 46}" y="{by}" width="92" height="26" rx="13" fill="{C['blue']}"/>
+    <circle class="tap" cx="{mid}" cy="{by + 13}" r="13" fill="#fff" opacity="0"/>
+    <text class="sans" x="{mid}" y="{by + 17.5}" font-size="11.5" font-weight="700" fill="{C['bg0']}" text-anchor="middle">Scan iris</text>""", False)
+    b = screen("sB", f"""
+    <circle cx="{mid}" cy="{vy}" r="{vr}" fill="#0a0e13"/>
+    {photo_eye}
+    <circle cx="{mid}" cy="{vy}" r="{vr}" fill="none" stroke="{C['raised']}" stroke-width="3.5"/>
+    <circle class="cap" cx="{mid}" cy="{vy}" r="{vr}" fill="none" stroke="{C['blue']}" stroke-width="3.5" stroke-linecap="round"
+            stroke-dasharray="{ring_c:.1f}" transform="rotate(-90 {mid} {vy})"/>
+    <text class="sans" x="{mid}" y="{ty}" font-size="10.5" fill="{C['muted']}" text-anchor="middle">Hold still…</text>
+    <rect x="{mid - 46}" y="{by}" width="92" height="26" rx="13" fill="{C['raised']}"/>
+    <text class="sans" x="{mid}" y="{by + 17.5}" font-size="11.5" font-weight="700" fill="{C['muted']}" text-anchor="middle">Capturing</text>""", False)
+    c = screen("sC", f"""
+    <circle cx="{mid}" cy="{vy}" r="{vr - 4}" fill="#12261a" stroke="{C['green']}" stroke-width="2.5"/>
+    {check(mid - 15.5, vy - 11, C['green'], 2.8)}
+    <text class="sans" x="{mid}" y="{ty}" font-size="14" font-weight="700" fill="{C['text']}" text-anchor="middle">Verified</text>
+    <rect x="{mid - 46}" y="{by}" width="92" height="26" rx="13" fill="none" stroke="{C['blue']}"/>
+    <text class="sans" x="{mid}" y="{by + 17.5}" font-size="11.5" font-weight="700" fill="{C['blue']}" text-anchor="middle">Continue</text>""", True)
+    # shared chrome on top of the screens: status bar, app bar, step bar, viewfinder brackets
+    seg_w = 30
+    segs = "".join(f'<rect x="{mid - 1.5 * seg_w - 4 + k * (seg_w + 4)}" y="{sy + 50}" width="{seg_w}" height="3" rx="1.5" fill="{C["raised"]}"/>'
+                   f'<rect class="seg{k}" x="{mid - 1.5 * seg_w - 4 + k * (seg_w + 4)}" y="{sy + 50}" width="{seg_w}" height="3" rx="1.5" '
+                   f'fill="{C["blue"]}"/>' for k in range(3))
+    top = (f'<text class="mono" x="{sx + 12}" y="{sy + 16}" font-size="10" fill="{C["soft"]}">9:41</text>'
+           + "".join(f'<rect x="{sx + sw - 36 + k * 4}" y="{sy + 13 - k * 2}" width="2.5" height="{3 + k * 2}" rx=".5" fill="{C["soft"]}"/>'
+                     for k in range(3))
+           + f'<rect x="{sx + sw - 21}" y="{sy + 8}" width="12" height="7" rx="1.5" fill="none" stroke="{C["soft"]}"/>'
+             f'<rect x="{sx + sw - 19.5}" y="{sy + 9.5}" width="7" height="4" rx=".5" fill="{C["soft"]}"/>'
+             f'<rect x="{mid - 17}" y="{sy + 6}" width="34" height="10" rx="5" fill="#05070a"/>'
+             f'<path d="M{sx + 17} {sy + 33} l-5 -5 l5 -5 M{sx + 12} {sy + 28} h10" fill="none" stroke="{C["text"]}" '
+             f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+             f'<text class="sans" x="{sx + 30}" y="{sy + 32}" font-size="12.5" font-weight="700" fill="{C["text"]}">Verify identity</text>'
+             f'{segs}{corners}'
+             f'<rect x="{mid - 20}" y="{sy + sh - 7}" width="40" height="3" rx="1.5" fill="{C["muted"]}" fill-opacity=".6"/>')
+    defs.append(f'<clipPath id="screen"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="14"/></clipPath>'
+                f'<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d444d"/>'
+                f'<stop offset=".5" stop-color="#1c2128"/><stop offset="1" stop-color="#3d444d"/></linearGradient>'
+                f'<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/>'
+                f'<stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+                f'<radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity=".55"/>'
+                f'<stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>')
     phone = f"""
-  <rect x="36" y="50" width="120" height="190" rx="18" fill="#0a0e13" stroke="{C['border']}" stroke-width="1.5"/>
-  <rect x="44" y="64" width="104" height="166" rx="8" fill="{C['bg1']}" stroke="{C['raised']}"/>
-  <circle cx="96" cy="57.5" r="2.5" fill="{C['raised']}"/>
-  <path d="M{cx - 40} {cy} Q{cx} {cy - 46} {cx + 40} {cy} Q{cx} {cy + 46} {cx - 40} {cy} Z"
-        fill="{C['soft']}" fill-opacity=".12" stroke="{C['soft']}" stroke-width="1.5"/>
-  <circle cx="{cx}" cy="{cy}" r="16" fill="{C['blue']}" fill-opacity=".3" stroke="{C['blue']}" stroke-width="1.5"/>
-  <g stroke="{C['blue']}" stroke-width="1" stroke-opacity=".55">{spokes}</g>
-  <circle cx="{cx}" cy="{cy}" r="11" fill="none" stroke="{C['blue']}" stroke-opacity=".6"/>
-  <circle cx="{cx}" cy="{cy}" r="6" fill="{C['bg0']}"/>
-  <circle cx="{cx + 4}" cy="{cy - 5}" r="2.2" fill="#fff" fill-opacity=".85"/>
-  <circle class="ring r1" cx="{cx}" cy="{cy}" r="21" fill="none" stroke="{C['green']}" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <circle class="ring r2" cx="{cx}" cy="{cy}" r="27" fill="none" stroke="{C['green']}" stroke-width="1" stroke-opacity=".6"/>
-  <g class="frame" fill="none" stroke="{C['green']}" stroke-width="2.5" stroke-linecap="round">{corners}</g>
-  <rect class="scan" x="56" y="98" width="80" height="2" rx="1" fill="{C['blue']}" opacity="0"/>
-  <rect x="56" y="164" width="80" height="5" rx="2.5" fill="{C['raised']}"/>
-  <rect class="bar" x="56" y="164" width="80" height="5" rx="2.5" fill="{C['green']}"/>
-  <g class="chip" style="animation-name: chipS" opacity="0">
-    <rect x="56" y="180" width="80" height="24" rx="12" fill="#0d2240" stroke="#58a6ff66"/>
-    <text class="mono" x="96" y="196" font-size="11" fill="{C['blue']}" text-anchor="middle">Scanning…</text>
-  </g>
-  <g class="chip" style="animation-name: chipM">
-    <rect x="56" y="180" width="80" height="24" rx="12" fill="#12261a" stroke="#2ea04366"/>
-    {check(66, 187, C['green'])}<text class="mono" x="82" y="196" font-size="11" fill="{C['green']}">Match</text>
-  </g>
-  <rect x="80" y="219" width="32" height="3" rx="1.5" fill="{C['border']}"/>"""
+  <ellipse cx="{mid}" cy="{py + ph + 6}" rx="86" ry="9" fill="url(#shadow)"/>
+  <rect x="{px - 2}" y="{py + 70}" width="3" height="28" rx="1.5" fill="#3d444d"/>
+  <rect x="{px + pw - 1}" y="{py + 58}" width="3" height="44" rx="1.5" fill="#3d444d"/>
+  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="22" fill="url(#metal)"/>
+  <rect x="{px + 2}" y="{py + 2}" width="{pw - 4}" height="{ph - 4}" rx="20" fill="#05070a"/>
+  <g clip-path="url(#screen)">{a}{b}{c}{top}
+    <rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="url(#sheen)"/></g>"""
 
-    rows = ["Java · Android SDK", "iris-capture SDK integrated", "review → revise → ship", "tested on real devices"]
-    side = [f'<text class="mono" x="180" y="64" font-size="10.5" letter-spacing="1" fill="{C["soft"]}">'
-            f'INTERNSHIP · DEC 2025 – APR 2026</text>',
-            f'<text class="sans" x="180" y="88" font-size="15" font-weight="700" fill="{C["text"]}">'
-            f'Android · iris recognition</text>']
-    for i, label in enumerate(rows):
-        y = 104 + i * 30
-        side.append(f'<rect x="180" y="{y}" width="280" height="24" rx="6" fill="{C["card"]}" stroke="{C["border"]}"/>'
-                    f'<g class="tick" style="animation-delay: {-5.6 + .3 * i:.1f}s">{check(190, y + 7, C["green"])}</g>'
-                    f'<text class="mono" x="210" y="{y + 16}" font-size="11.5" fill="{C["soft"]}">{escape(label)}</text>')
+    # ---- integration calls around the phone ----------------------------------------------
+    calls = [("sdk.init", 306, 48, 4), ("startCapture", 300, 252, 30), ("onResult", 580, 48, 58), ("showVerified", 580, 252, 62)]
+    chips = []
+    for k, (fn, x, y, at) in enumerate(calls):
+        w = 26 + 6.6 * (len(fn) + 2)
+        chips.append(f'<g class="call{k}"><rect x="{x}" y="{y}" width="{w:.0f}" height="22" rx="11" fill="{C["card"]}" '
+                     f'stroke="{C["border"]}"/><circle class="dot{k}" cx="{x + 12}" cy="{y + 11}" r="3.5" fill="{C["green"]}"/>'
+                     f'<text class="mono" x="{x + 21}" y="{y + 15}" font-size="11" fill="{C["soft"]}">'
+                     f'<tspan fill="#d2a8ff">{fn}</tspan>()</text></g>')
+        css.append(f".dot{k} {{ animation: dot{k} {loop}; }}"
+                   + kf(f"dot{k}", [(f"0%, {at}%", f"fill: {C['dim']};"), (f"{at + 1}%, 95%", f"fill: {C['green']};"),
+                                    ("99%, 100%", f"fill: {C['dim']};")])
+                   + f".call{k} {{ animation: call{k} {loop}; transform-box: fill-box; transform-origin: center; }}"
+                   + kf(f"call{k}", [(f"0%, {at}%", "opacity: .45; transform: scale(1);"), (f"{at + 1.5}%", "opacity: 1; transform: scale(1.08);"),
+                                     (f"{at + 3}%, 95%", "opacity: 1; transform: scale(1);"), ("99%, 100%", "opacity: .45; transform: scale(1);")]))
 
-    b, g = C["blue"], C["green"]
-    css = f"""
-    .ring {{ animation: focus {loop}; transform-box: fill-box; transform-origin: center; }}
-    .r2 {{ animation-delay: -5.4s; }}
-    @keyframes focus {{
-      0% {{ transform: scale(1.8); opacity: .3; stroke: {b}; }}
-      45% {{ transform: scale(1); opacity: 1; stroke: {b}; }}
-      52%, 90% {{ transform: scale(1); opacity: 1; stroke: {g}; }}
-      100% {{ transform: scale(1.8); opacity: .3; stroke: {b}; }}
-    }}
-    .frame {{ animation: frame {loop}; }}
-    @keyframes frame {{ 0%, 46% {{ stroke: {b}; }} 52%, 90% {{ stroke: {g}; }} 96%, 100% {{ stroke: {b}; }} }}
-    .scan {{ animation: scan {loop}; }}
-    @keyframes scan {{
-      0% {{ transform: translateY(0); opacity: 0; }}
-      4% {{ opacity: .9; }}
-      22% {{ transform: translateY(46px); }}
-      42% {{ transform: translateY(0); opacity: .9; }}
-      47%, 100% {{ transform: translateY(0); opacity: 0; }}
-    }}
-    .bar {{ animation: bar {loop}; transform-box: fill-box; transform-origin: left center; }}
-    @keyframes bar {{
-      0% {{ transform: scaleX(0); fill: {b}; }}
-      45% {{ transform: scaleX(1); fill: {b}; }}
-      52%, 90% {{ transform: scaleX(1); fill: {g}; opacity: 1; }}
-      95% {{ transform: scaleX(1); fill: {g}; opacity: 0; }}
-      96% {{ transform: scaleX(0); fill: {b}; opacity: 0; }}
-      100% {{ transform: scaleX(0); fill: {b}; opacity: 1; }}
-    }}
-    .chip {{ animation: none 8s ease-in-out -5.6s infinite; transform-box: fill-box; transform-origin: center; }}
-    @keyframes chipS {{ 0%, 46% {{ opacity: 1; }} 50%, 91% {{ opacity: 0; }} 96%, 100% {{ opacity: 1; }} }}
-    @keyframes chipM {{
-      0%, 46% {{ opacity: 0; transform: scale(1); }}
-      50% {{ opacity: 1; transform: scale(1.1); }}
-      55%, 90% {{ opacity: 1; transform: scale(1); }}
-      94%, 100% {{ opacity: 0; transform: scale(1); }}
-    }}
-    .tick {{ animation: tick {loop}; transform-box: fill-box; transform-origin: center; }}
-    @keyframes tick {{ 0%, 54% {{ transform: scale(1); }} 58% {{ transform: scale(1.4); }} 62%, 100% {{ transform: scale(1); }} }}
-"""
-    body = f"  {chrome(W, 'android-app — iris capture')}{phone}\n  {''.join(side)}"
-    return panel(W, HERO_H, body,
-                 label="Internship: an Android phone captures an iris, the scan completes and the status shows a match",
-                 css=css, glows=((C["blue"], .24, .1, .2), (C["green"], .20, 1, 1)))
+    # ---- left: toolchain + iris SDK flowing into the app ----------------------------------
+    eye_glyph = all_paths(fetch(OCTICONS.format("eye-24")))
+    tiles = [(icon("sk", "java", 0, 0, 44, "ex0-"), 196, 82), (icon("sk", "androidstudio", 0, 0, 44, "ex1-"), 112, 122),
+             (icon("sk", "git", 0, 0, 44, "ex2-"), 112, 200), (icon("si", ("android", "#3DDC84"), 0, 0, 44, "ex3-"), 196, 240)]
+    left = []
+    for i, (tile, tx, tcy) in enumerate(tiles):
+        d, L = bezier((tx + 48, tcy), (tx + 150, tcy), (340, vy), (px - 4, vy))
+        left.append(f'<path d="{d}" fill="none" stroke="{C["border"]}" stroke-width="1.5"/>'
+                    f'<path class="pin{i}" d="{d}" fill="none" stroke="{C["purple"]}" stroke-width="2.5" stroke-linecap="round" '
+                    f'stroke-dasharray="9 {L + 20:.0f}" stroke-dashoffset="{-L * (.2 + .15 * i):.0f}"/>'
+                    f'<g transform="translate({tx} {tcy - 22})">{tile}</g>')
+        css.append(f".pin{i} {{ animation: pin{i} 3.2s linear {-i * .8:.2f}s infinite; }}"
+                   + kf(f"pin{i}", [("0%", "stroke-dashoffset: 9;"), ("100%", f"stroke-dashoffset: {-L:.0f};")]))
+    d, L = bezier((272, vy), (330, vy), (380, vy), (px - 4, vy))
+    left.append(f'<path class="sdkl" d="{d}" fill="none" stroke="{C["blue"]}" stroke-width="2" stroke-opacity=".6"/>'
+                f'<path class="sdkp" d="{d}" fill="none" stroke="{C["blue"]}" stroke-width="3" stroke-linecap="round" '
+                f'stroke-dasharray="9 {L + 20:.0f}" stroke-dashoffset="{-L * .55:.0f}"/>'
+                f'<rect x="172" y="{vy - 20}" width="100" height="40" rx="20" fill="#0d2240" stroke="{C["blue"]}" stroke-opacity=".7"/>'
+                f'<g transform="translate(182 {vy - 12}) scale(1)"><path d="{eye_glyph}" fill="{C["blue"]}"/></g>'
+                f'<text class="mono" x="212" y="{vy + 4.5}" font-size="12" font-weight="700" fill="{C["text"]}">iris SDK</text>')
+    css.append(".sdkl { animation: sdkl " + loop + "; }"
+               + kf("sdkl", [("0%, 30%", "stroke-opacity: .6;"), ("34%, 57%", "stroke-opacity: 1;"), ("62%, 100%", "stroke-opacity: .6;")])
+               + f".sdkp {{ animation: sdkp 1.6s linear infinite; }}"
+               + kf("sdkp", [("0%", "stroke-dashoffset: 9;"), ("100%", f"stroke-dashoffset: {-L:.0f};")]))
+
+    # ---- right: the build goes out to real devices ---------------------------------------
+    devices = [(722, 54, 112, 74, 7), (866, 100, 46, 86, 7), (740, 200, 86, 44, 6)]   # tablet, phone, landscape phone
+    right = []
+    for i, (dx, dy, dw, dh, r) in enumerate(devices):
+        cx_, cy = dx + dw / 2, dy + dh / 2
+        d, L = bezier((px + pw + 4, vy), (px + pw + 80, vy), (dx - 70, cy), (dx - 6, cy))
+        s = 62 + i * 4
+        e = s + 7
+        defs.append(f'<clipPath id="dev{i}"><rect x="{dx + 3}" y="{dy + 3}" width="{dw - 6}" height="{dh - 6}" rx="{r - 2}"/></clipPath>')
+        right.append(f'<path d="{d}" fill="none" stroke="{C["border"]}" stroke-width="1.5"/>'
+                     f'<path class="out{i}" d="{d}" fill="none" stroke="{C["green"]}" stroke-width="3" stroke-linecap="round" '
+                     f'stroke-dasharray="10 {L + 20:.0f}" stroke-dashoffset="10"/>'
+                     f'<rect x="{dx}" y="{dy}" width="{dw}" height="{dh}" rx="{r}" fill="url(#metal)"/>'
+                     f'<rect x="{dx + 3}" y="{dy + 3}" width="{dw - 6}" height="{dh - 6}" rx="{r - 2}" fill="{C["bg1"]}"/>'
+                     f'<g clip-path="url(#dev{i})">'
+                     f'<rect class="lit{i}" x="{dx + 3}" y="{dy + 3}" width="{dw - 6}" height="{dh - 6}" fill="{C["green"]}" fill-opacity=".12"/>'
+                     f'<rect x="{dx + 8}" y="{dy + 7}" width="{min(dw - 16, 34)}" height="3" rx="1.5" fill="{C["muted"]}" fill-opacity=".5"/>'
+                     f'<g opacity=".35">{eye_outline(cx_, cy + 2, 8, C["muted"], 1.5)}</g>'
+                     f'<rect class="tscan{i}" x="{dx + 3}" y="{dy + 3}" width="{dw - 6}" height="2" fill="{C["green"]}" opacity="0"/></g>'
+                     f'<g class="ok{i}"><circle cx="{cx_}" cy="{cy + 2}" r="11" fill="#12261a" stroke="{C["green"]}" stroke-width="1.5"/>'
+                     f'{check(cx_ - 6.6, cy - 4, C["green"], 1.2)}</g>')
+        css.append(f".out{i} {{ animation: out{i} {T}s linear {D}s infinite; }}"
+                   + kf(f"out{i}", [(f"0%, {s}%", "stroke-dashoffset: 10;"), (f"{e}%, 100%", f"stroke-dashoffset: {-L:.0f};")])
+                   + f".tscan{i} {{ animation: tscan{i} {T}s linear {D}s infinite; }}"
+                   + kf(f"tscan{i}", [(f"0%, {e}%", "opacity: 0; transform: translateY(0);"), (f"{e + .5}%", "opacity: .9; transform: translateY(0);"),
+                                      (f"{e + 6}%", f"opacity: .9; transform: translateY({dh - 8}px);"),
+                                      (f"{e + 6.5}%, 100%", f"opacity: 0; transform: translateY({dh - 8}px);")])
+                   + f".ok{i} {{ animation: ok{i} {loop}; transform-box: fill-box; transform-origin: center; }}"
+                   + kf(f"ok{i}", [(f"0%, {e + 6}%", "opacity: 0; transform: scale(.4);"), (f"{e + 8}%", "opacity: 1; transform: scale(1.2);"),
+                                   (f"{e + 10}%, 94%", "opacity: 1; transform: scale(1);"), ("98%, 100%", "opacity: 0; transform: scale(1);")])
+                   + f".lit{i} {{ animation: lit{i} {loop}; }}"
+                   + kf(f"lit{i}", [(f"0%, {e + 6}%", "fill-opacity: 0;"), (f"{e + 9}%, 94%", "fill-opacity: .12;"), ("98%, 100%", "fill-opacity: 0;")]))
+
+    # ---- background: the banner's tile grid with a slow light wave, and capture rings --------
+    defs.append(f'<pattern id="tilev" width="18" height="18" patternUnits="userSpaceOnUse">'
+                f'<rect x="3" y="3" width="12" height="12" rx="3" fill="{C["raised"]}"/></pattern>'
+                f'<pattern id="tilem" width="18" height="18" patternUnits="userSpaceOnUse">'
+                f'<rect x="3" y="3" width="12" height="12" rx="3" fill="#fff"/></pattern>'
+                f'<mask id="tiles"><rect x="0" y="40" width="{W}" height="{H - 43}" fill="url(#tilem)"/></mask>'
+                f'<linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{C["blue"]}" stop-opacity="0"/>'
+                f'<stop offset=".5" stop-color="{C["blue"]}" stop-opacity=".22"/><stop offset="1" stop-color="{C["blue"]}" stop-opacity="0"/></linearGradient>')
+    waves = "".join(f'<circle class="wave" style="animation-name: wave{k}" cx="{mid}" cy="{vy}" r="{vr}" fill="none" '
+                    f'stroke="{C["blue"]}" stroke-width="1.5" opacity="0"/>' for k in range(3))
+    under = (f'<rect x="0" y="40" width="{W}" height="{H - 43}" fill="url(#tilev)" opacity=".35"/>'
+             f'<g mask="url(#tiles)"><rect class="band" x="-260" y="40" width="260" height="{H - 43}" fill="url(#band)" '
+             f'transform="skewX(-20)"/></g>{waves}')
+    css.append(".band { animation: band 9s linear infinite; }"
+               + kf("band", [("0%", "transform: skewX(-20deg) translateX(0);"), ("100%", f"transform: skewX(-20deg) translateX({W + 420}px);")])
+               + f".wave {{ animation: none {T}s ease-out {D}s infinite; transform-box: fill-box; transform-origin: center; }}")
+    for k in range(3):
+        s = 33 + k * 7
+        css.append(kf(f"wave{k}", [(f"0%, {s}%", "opacity: 0; transform: scale(1);"), (f"{s + 1}%", "opacity: .5; transform: scale(1);"),
+                                   (f"{s + 16}%, 100%", "opacity: 0; transform: scale(6.5);")]))
+
+    css.append(f"""
+    .scr {{ animation: none {loop}; }}
+    {kf('sA', [('0%, 28%', 'opacity: 1; transform: translateX(0);'), ('32%', 'opacity: 0; transform: translateX(-24px);'),
+               ('33%, 96%', 'opacity: 0; transform: translateX(24px);'), ('100%', 'opacity: 1; transform: translateX(0);')])}
+    {kf('sB', [('0%, 28%', 'opacity: 0; transform: translateX(24px);'), ('32%, 58%', 'opacity: 1; transform: translateX(0);'),
+               ('62%', 'opacity: 0; transform: translateX(-24px);'), ('63%, 100%', 'opacity: 0; transform: translateX(24px);')])}
+    {kf('sC', [('0%, 58%', 'opacity: 0; transform: translateX(24px);'), ('62%, 96%', 'opacity: 1; transform: translateX(0);'),
+               ('100%', 'opacity: 0; transform: translateX(-24px);')])}
+    .tap {{ animation: tap {loop}; transform-box: fill-box; transform-origin: center; }}
+    {kf('tap', [('0%, 20%', 'opacity: 0; transform: scale(.2);'), ('21%', 'opacity: .35; transform: scale(.2);'),
+                ('27%, 100%', 'opacity: 0; transform: scale(3.2);')])}
+    .cap {{ animation: cap {loop}; }}
+    {kf('cap', [('0%, 34%', f'stroke-dashoffset: {ring_c:.1f};'), ('56%, 100%', 'stroke-dashoffset: 0;')])}
+    .seg1, .seg2 {{ transform-box: fill-box; transform-origin: left center; }}
+    .seg1 {{ animation: seg1 {loop}; }}
+    {kf('seg1', [('0%, 30%', 'transform: scaleX(0);'), ('34%, 96%', 'transform: scaleX(1);'), ('100%', 'transform: scaleX(0);')])}
+    .seg2 {{ animation: seg2 {loop}; }}
+    {kf('seg2', [('0%, 59%', 'transform: scaleX(0);'), ('63%, 96%', 'transform: scaleX(1);'), ('100%', 'transform: scaleX(0);')])}
+""")
+    body = (f"  {chrome(W, 'android-app — iris SDK integration')}\n  " + "".join(left) + "\n  " + "".join(right)
+            + phone + "\n  " + "".join(chips))
+    return panel(W, H, body,
+                 label="Internship: Java, Android Studio, Git and the iris SDK feed an Android app; on the phone it goes "
+                       "from Scan iris, to capturing, to Verified while its SDK calls light up; then the build reaches "
+                       "three devices, each tested and checked",
+                 css="\n    ".join(css) + "\n", defs="".join(defs), under=under,
+                 glows=((C["blue"], .26, .5, .5), (C["green"], .14, .95, 1)))
 
 
 # --------------------------------------------------------------- timeline ---

@@ -30,12 +30,14 @@ I'm an Information Technology engineer from **Ho Chi Minh City**. I've finished 
 
 <table>
   <tr>
-    <td width="45%" valign="top">
+    <td>
 
-<a href="https://iritech.com"><img src="assets/experience-iritech.svg" width="100%" alt="Internship illustration: an Android phone captures an iris, focus rings close in, a scan completes and the status turns to a green match"/></a>
+<a href="https://iritech.com"><img src="assets/experience-iritech.svg" width="100%" alt="Internship illustration: Java, Android Studio, Git and the iris SDK feed an Android app; on the phone the app goes from Scan iris, to capturing, to Verified while its SDK calls light up; then the build reaches a tablet and two phones, each tested and checked"/></a>
 
 </td>
-    <td valign="top">
+  </tr>
+  <tr>
+    <td>
 
 ### Mobile Application Development Intern
 

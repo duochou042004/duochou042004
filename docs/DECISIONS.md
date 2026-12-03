@@ -88,8 +88,8 @@ internship is the only professional experience, so it should come early.
 
 **Decision.**
 - Add a dedicated `## 💼 Experience` section between Tech stack and Featured
-  projects. It has its own animated 480 × 250 illustration: a generic Android
-  iris-capture scene.
+  projects. It has its own animated illustration, now full-width 1000 × 300
+  above the text (see D10).
 - Journey keeps only the timeline.
 - The illustration shows no IriTech branding, and nothing resembling the
   company's internal app.
@@ -97,6 +97,36 @@ internship is the only professional experience, so it should come early.
 **Consequences.** Built as `hero_experience()` → `assets/experience-iritech.svg`
 (commit `250a69b`). The full B1 spec was removed from BACKLOG.md when it was
 done; read it with `git show c3bdcc3:docs/BACKLOG.md`.
+
+## D10: The Experience illustration shows the owner's own work (2026-12-03, owner's decision)
+
+**Context.** The first builds of the Experience illustration were rejected
+by the owner, in this order:
+- a 480 × 250 card beside the text: it "doesn't land", and the side-by-side
+  split was cramped;
+- a five-stage iris-recognition pipeline (segmentation, rubber-sheet unwrap,
+  bit code, Hamming-distance match): "quite intense", and it implied the owner
+  built recognition technology. In fact they built an Android app and
+  integrated the company's iris SDK into it, per requirements;
+- a Java code block beside the phone and a "my role" list: redundant with the
+  text below it;
+- a sparse icons → phone → devices scene: "a bit empty and simple".
+
+**Decision.**
+- One frame split horizontally: the illustration full-width on top, the text
+  below.
+- The scene shows the app side only. On the left, the toolchain (Java,
+  Android Studio, Git, Android) and an "iris SDK" pill flow into the phone. In
+  the centre, the app runs Scan iris → capturing → Verified while four
+  integration calls light up. On the right, the build reaches three devices,
+  which are test-scanned and checked. The background is the banner's tile grid
+  with a slow light wave.
+- Almost no words in the image; the text lives below it.
+- No recognition internals, no IriTech branding, no real API or app UI. The
+  class, method and screen names are generic and illustrative.
+
+**Consequences.** Any new illustration of a job or a project depicts the
+owner's own contribution, at the calm pace of the project cards.
 
 ## D8: Privacy and account boundaries (2026-12-03)
 
