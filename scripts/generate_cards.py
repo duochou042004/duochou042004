@@ -3,10 +3,10 @@
 
 Self-hosted replacement for the shared github-readme-stats instance, which is
 often rate-limited. Uses only the Python standard library and the GitHub
-GraphQL API, and writes light and dark variants of each card:
+GraphQL API, and writes two animated cards in the same dark-panel style as
+the illustrations in assets/ (see build_assets.py):
 
-    <out>/stats.svg, <out>/stats-dark.svg
-    <out>/languages.svg, <out>/languages-dark.svg
+    <out>/stats.svg, <out>/languages.svg
 
 Usage:  GITHUB_TOKEN=... python3 scripts/generate_cards.py <login> <out-dir>
 """
@@ -66,19 +66,13 @@ query($owner: String!, $name: String!, $cursor: String) {
 }
 """
 
-THEMES = {
-    "light": {
-        "bg": "#ffffff", "border": "#d0d7de", "title": "#1f2328",
-        "text": "#424a53", "muted": "#656d76", "track": "#eaeef2",
-    },
-    "dark": {
-        "bg": "#0d1117", "border": "#30363d", "title": "#f0f6fc",
-        "text": "#c9d1d9", "muted": "#8b949e", "track": "#21262d",
-    },
+THEME = {
+    "bg0": "#0d1117", "bg1": "#161b22", "border": "#30363d", "title": "#f0f6fc",
+    "text": "#c9d1d9", "muted": "#8b949e", "track": "#21262d",
 }
 ACCENT_A, ACCENT_B = "#8957e5", "#3fb950"
 FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
-WIDTH, HEIGHT = 420, 200
+WIDTH, HEIGHT = 440, 210
 
 # Octicons (MIT), 16x16.
 ICONS = {
@@ -160,16 +154,29 @@ def frame(theme: dict, title: str, body: str) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="{escape(title)}">
   <title>{escape(title)}</title>
   <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{theme['bg0']}"/><stop offset="1" stop-color="{theme['bg1']}"/></linearGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="{ACCENT_A}"/><stop offset="1" stop-color="{ACCENT_B}"/>
     </linearGradient>
+    <radialGradient id="glow" cx="0.05" cy="0" r="0.7"><stop offset="0" stop-color="#512BD4" stop-opacity=".38"/><stop offset="1" stop-color="#512BD4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="frame"><rect width="{WIDTH}" height="{HEIGHT}" rx="16"/></clipPath>
   </defs>
   <style>
     text {{ font-family: {FONT}; }}
+    .ic {{ animation: ic 3s ease-in-out infinite; }}
+    @keyframes ic {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: .4; }} }}
+    .shine {{ animation: shine 4.5s ease-in-out infinite; }}
+    @keyframes shine {{ 0% {{ transform: translateX(0); }} 60%, 100% {{ transform: translateX({WIDTH + 120}px); }} }}
+    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
   </style>
-  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="10" fill="{theme['bg']}" stroke="{theme['border']}"/>
-  <text x="24" y="38" font-size="17" font-weight="600" fill="{theme['title']}">{escape(title)}</text>
-  <rect x="24" y="48" width="44" height="3" rx="1.5" fill="url(#accent)"/>
+  <g clip-path="url(#frame)">
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#bg)"/><rect width="{WIDTH}" height="{HEIGHT}" fill="url(#glow)"/>
+    <rect x="0" y="{HEIGHT - 3}" width="{WIDTH}" height="3" fill="url(#accent)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="16" fill="none" stroke="{theme['border']}"/>
+  <text x="24" y="40" font-size="17" font-weight="700" fill="{theme['title']}">{escape(title)}</text>
+  <rect x="24" y="50" width="44" height="3" rx="1.5" fill="url(#accent)"/>
 {body}
 </svg>
 """
@@ -187,10 +194,10 @@ def stats_card(data: dict, theme: dict) -> str:
     step = 30 if len(rows) <= 4 else 24
     parts = []
     for i, (icon, label, value) in enumerate(rows):
-        y = 84 + i * step
+        y = 88 + i * step
         parts.append(
             '  <g>'
-            f'<path transform="translate(24 {y - 12})" d="{ICONS[icon]}" fill="{ACCENT_A if i % 2 == 0 else ACCENT_B}"/>'
+            f'<path class="ic" style="animation-delay:{-i * 0.6:.1f}s" transform="translate(24 {y - 12})" d="{ICONS[icon]}" fill="{ACCENT_A if i % 2 == 0 else ACCENT_B}"/>'
             f'<text x="50" y="{y}" font-size="14" fill="{theme["text"]}">{escape(label)}</text>'
             f'<text x="{WIDTH - 24}" y="{y}" font-size="14" font-weight="600" text-anchor="end" fill="{theme["title"]}">{value:,}</text></g>'
         )
@@ -204,7 +211,7 @@ def languages_card(data: dict, theme: dict) -> str:
     parts = []
 
     # Stacked bar.
-    bar_x, bar_y, bar_w = 24, 70, WIDTH - 48
+    bar_x, bar_y, bar_w = 24, 74, WIDTH - 48
     parts.append(f'  <clipPath id="bar"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="10" rx="5"/></clipPath>')
     parts.append(f'  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="10" rx="5" fill="{theme["track"]}"/>')
     x = float(bar_x)
@@ -213,17 +220,18 @@ def languages_card(data: dict, theme: dict) -> str:
         w = bar_w * v["size"] / total
         segs.append(f'<rect x="{x:.2f}" y="{bar_y}" width="{w + 0.5:.2f}" height="10" fill="{v["color"]}"/>')
         x += w
+    segs.append(f'<rect class="shine" x="{bar_x - 120}" y="{bar_y}" width="90" height="10" fill="url(#shine)" opacity=".5"/>')
     parts.append(f'  <g clip-path="url(#bar)">{"".join(segs)}</g>')
 
     # Two-column legend.
     for i, (name, v) in enumerate(top):
         col, row = i % 2, i // 2
         lx = 24 + col * ((WIDTH - 48) // 2)
-        ly = 108 + row * 24
+        ly = 114 + row * 24
         pct = 100 * v["size"] / total
         parts.append(
             '  <g>'
-            f'<circle cx="{lx + 5}" cy="{ly - 4.5}" r="5" fill="{v["color"]}"/>'
+            f'<circle class="ic" style="animation-delay:{-i * 0.4:.1f}s" cx="{lx + 5}" cy="{ly - 4.5}" r="5" fill="{v["color"]}"/>'
             f'<text x="{lx + 16}" y="{ly}" font-size="13" fill="{theme["text"]}">{escape(name)}'
             f' <tspan fill="{theme["muted"]}">{pct:.1f}%</tspan></text></g>'
         )
@@ -239,10 +247,8 @@ def main() -> None:
         raise SystemExit("GITHUB_TOKEN is not set")
     data = fetch(login, token)
     out.mkdir(parents=True, exist_ok=True)
-    for name, theme in THEMES.items():
-        suffix = "" if name == "light" else "-dark"
-        (out / f"stats{suffix}.svg").write_text(stats_card(data, theme), encoding="utf-8")
-        (out / f"languages{suffix}.svg").write_text(languages_card(data, theme), encoding="utf-8")
+    (out / "stats.svg").write_text(stats_card(data, THEME), encoding="utf-8")
+    (out / "languages.svg").write_text(languages_card(data, THEME), encoding="utf-8")
     print(json.dumps({k: v for k, v in data.items() if k != "languages"}))
     print("top languages:", [n for n, _ in data["languages"][:TOP_LANGUAGES]])
 

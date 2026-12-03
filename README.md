@@ -24,75 +24,15 @@ I'm an Information Technology engineer from **Ho Chi Minh City**. I've finished 
 
 ## 🧰 Tech stack
 
-<table>
-  <tr>
-    <td><b>Languages</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/C%23-239120?style=flat-square&logo=dotnet&logoColor=white" alt="C#"/>
-      <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java"/>
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
-      <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"/>
-      <img src="https://img.shields.io/badge/SQL-336791?style=flat-square&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyIDJDNyAyIDQgMy42IDQgNS41djEzQzQgMjAuNCA3IDIyIDEyIDIyczgtMS42IDgtMy41di0xM0MyMCAzLjYgMTcgMiAxMiAyem0wIDJjMy45IDAgNiAxLjEgNiAxLjVTMTUuOSA3IDEyIDcgNiA1LjkgNiA1LjUgOC4xIDQgMTIgNHpNNiA4LjFDNy41IDguNyA5LjYgOSAxMiA5czQuNS0uMyA2LS45VjEyYzAgLjQtMi4xIDEuNS02IDEuNVM2IDEyLjQgNiAxMnptMCA2LjVjMS41LjYgMy42LjkgNiAuOXM0LjUtLjMgNi0uOXYzLjljMCAuNC0yLjEgMS41LTYgMS41cy02LTEuMS02LTEuNXoiLz48L3N2Zz4=" alt="SQL"/>
-      <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"/>
-    </td>
-  </tr>
-  <tr>
-    <td><b>Backend</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/ASP.NET%20Core-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="ASP.NET Core"/>
-      <img src="https://img.shields.io/badge/EF%20Core-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="Entity Framework Core"/>
-      <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot"/>
-      <img src="https://img.shields.io/badge/JPA%20%2F%20Hibernate-59666C?style=flat-square&logo=hibernate&logoColor=white" alt="JPA / Hibernate"/>
-      <img src="https://img.shields.io/badge/REST%20APIs-85EA2D?style=flat-square&logo=swagger&logoColor=black" alt="REST APIs"/>
-    </td>
-  </tr>
-  <tr>
-    <td><b>Frontend</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
-      <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite"/>
-      <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5"/>
-      <img src="https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css&logoColor=white" alt="CSS"/>
-      <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap"/>
-    </td>
-  </tr>
-  <tr>
-    <td><b>Databases</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyIDJDNyAyIDQgMy42IDQgNS41djEzQzQgMjAuNCA3IDIyIDEyIDIyczgtMS42IDgtMy41di0xM0MyMCAzLjYgMTcgMiAxMiAyem0wIDJjMy45IDAgNiAxLjEgNiAxLjVTMTUuOSA3IDEyIDcgNiA1LjkgNiA1LjUgOC4xIDQgMTIgNHpNNiA4LjFDNy41IDguNyA5LjYgOSAxMiA5czQuNS0uMyA2LS45VjEyYzAgLjQtMi4xIDEuNS02IDEuNVM2IDEyLjQgNiAxMnptMCA2LjVjMS41LjYgMy42LjkgNiAuOXM0LjUtLjMgNi0uOXYzLjljMCAuNC0yLjEgMS41LTYgMS41cy02LTEuMS02LTEuNXoiLz48L3N2Zz4=" alt="SQL Server"/>
-      <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
-      <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB"/>
-      <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
-    </td>
-  </tr>
-  <tr>
-    <td><b>Mobile</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/Android%20SDK-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android SDK"/>
-      <img src="https://img.shields.io/badge/Android%20Studio-3DDC84?style=flat-square&logo=androidstudio&logoColor=white" alt="Android Studio"/>
-      <img src="https://img.shields.io/badge/Material%20Design-757575?style=flat-square&logo=materialdesign&logoColor=white" alt="Material Design"/>
-      <img src="https://img.shields.io/badge/Gradle-02303A?style=flat-square&logo=gradle&logoColor=white" alt="Gradle"/>
-    </td>
-  </tr>
-  <tr>
-    <td><b>DevOps & tools</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git"/>
-      <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"/>
-      <img src="https://img.shields.io/badge/GitLab%20CI-FC6D26?style=flat-square&logo=gitlab&logoColor=white" alt="GitLab"/>
-      <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-      <img src="https://img.shields.io/badge/Podman-892CA0?style=flat-square&logo=podman&logoColor=white" alt="Podman"/>
-      <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux"/>
-      <img src="https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white" alt="Postman"/>
-    </td>
-  </tr>
-</table>
+<img src="assets/tech-stack.svg" width="100%" alt="Tech stack. Languages: C#, Java, TypeScript, JavaScript, SQL, Bash. Backend: ASP.NET Core, EF Core, Spring Boot, Hibernate, SignalR, REST APIs. Frontend: React, Vite, Tailwind, Bootstrap, HTML5, CSS. Databases: SQL Server, PostgreSQL, MongoDB, SQLite. Mobile: Android SDK, Android Studio, Material Design, Gradle. DevOps and tools: Git, GitHub Actions, GitLab, Docker, Podman, Linux, Postman."/>
 
 ## 🚀 Featured projects
 
 <table>
   <tr>
     <td width="50%" valign="top">
+
+<a href="https://github.com/duochou042004/coffee-pos"><img src="assets/project-coffee-pos.svg" width="100%" alt="Coffee POS illustration: a steaming cup next to a kitchen display moving an order from queued to making to ready"/></a>
 
 ### ☕ [Coffee POS](https://github.com/duochou042004/coffee-pos)
 
@@ -111,6 +51,8 @@ A point-of-sale web app that runs a **full shift** at a small coffee or F&B shop
 
 </td>
     <td width="50%" valign="top">
+
+<a href="https://github.com/duochou042004/eng-lms"><img src="assets/project-eng-lms.svg" width="100%" alt="ENG-LMS illustration: the tutor's Today view with three lessons and a homework progress ring"/></a>
 
 ### 📚 [ENG-LMS](https://github.com/duochou042004/eng-lms) <sup>`in development`</sup>
 
@@ -132,51 +74,60 @@ A private 1:1 teaching workspace I'm building **for my English tutor**. It repla
   <tr>
     <td width="50%" valign="top">
 
-### ☔ [Downpour](https://github.com/duochou042004/downpour)
+<a href="https://github.com/duochou042004/cuoiky"><img src="assets/project-smart-parking.svg" width="100%" alt="Smart Parking illustration: a camera reads a licence plate with 97% confidence and the gate arm lifts"/></a>
 
-A protocol-aware, **crash-safe download engine** for Linux and Windows, built from scratch in stages. The goal is to be correct first and fast second.
+### 🅿️ [Smart Parking System](https://github.com/duochou042004/cuoiky)
 
-- Adaptive scheduling for HTTP/2 and HTTP/3 rather than fixed segmentation
-- Range requests, resume and crash-safe storage (Stage 2)
-- A growing compatibility corpus of real-world server behaviour
-- 18 ADRs, CI on every change, Apache-2.0
+A parking-lot platform that **reads licence plates** from photos or live cameras, checks vehicles in and out, assigns slots and collects fees.
 
-<img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust"/>
-<img src="https://img.shields.io/badge/Linux%20%7C%20Windows-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux and Windows"/>
-<img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"/>
+- YOLOv5 plate detection and OCR for one- and two-line Vietnamese plates
+- Car / motorbike classification with **ML.NET**, with a fallback
+- Live slot occupancy pushed to the operator dashboard over **SignalR**
+- Monthly passes, plus cash, MoMo and Stripe payments
+- Revenue reports with CSV / PDF export, JWT role-based access
+
+<img src="https://img.shields.io/badge/ASP.NET%20Core%208-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="ASP.NET Core 8"/>
+<img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
+<img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB"/>
+<img src="https://img.shields.io/badge/Python%20%2B%20Flask-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python and Flask"/>
+<img src="https://img.shields.io/badge/YOLOv5-111F68?style=flat-square&logo=pytorch&logoColor=white" alt="YOLOv5 on PyTorch"/>
 
 </td>
     <td width="50%" valign="top">
 
-### 🐉 [kali-setup](https://github.com/duochou042004/kali-setup)
+<a href="https://github.com/duochou042004/Social-development"><img src="assets/project-messaging.svg" width="100%" alt="Messaging app illustration: a live chat with read receipts, a heart reaction and a typing indicator"/></a>
 
-A **one-line installer** that turns a fresh Kali, Ubuntu or Debian machine into a ready-to-code developer workstation.
+### 💬 [Real-time Messaging App](https://github.com/duochou042004/Social-development)
 
-- Java (SDKMAN), .NET 10, Node LTS (nvm + pnpm), gh, glab, Podman and more
-- Detects the distro and skips steps that don't apply, with a stated reason
-- Per-step timing summary and a full log
-- Versioned releases with SHA-256 checksums, checked in CI
+A chat app where every message, edit and reaction arrives **instantly**, pushed to each client through a **SignalR** hub.
 
-<img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"/>
-<img src="https://img.shields.io/badge/Kali%20Linux-557C94?style=flat-square&logo=kalilinux&logoColor=white" alt="Kali Linux"/>
-<img src="https://img.shields.io/badge/Debian%20%2F%20Ubuntu-A81D33?style=flat-square&logo=debian&logoColor=white" alt="Debian / Ubuntu"/>
+- Send, edit, delete and forward messages, with emoji reactions
+- Typing indicators, read receipts and unread counts
+- Images, voice notes, files, stickers and GIFs
+- Phone-number sign-up with OTP, JWT access and refresh tokens
+- SQL Server for users and conversations, **MongoDB** for messages
+
+<img src="https://img.shields.io/badge/ASP.NET%20Core%208-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="ASP.NET Core 8"/>
+<img src="https://img.shields.io/badge/SignalR-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="SignalR"/>
+<img src="https://img.shields.io/badge/React%2019-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19"/>
+<img src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"/>
+<img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB"/>
 
 </td>
   </tr>
 </table>
 
-<details>
-<summary><b>More projects</b></summary>
-<br/>
+#### More projects
 
-| Project | What it is | Stack |
-|---|---|---|
-| [Social-development](https://github.com/duochou042004/Social-development) | Real-time messaging app with OTP sign-up and JWT auth | .NET 8 Web API, SignalR, React, SQL Server, MongoDB |
-| [Weather-Vietnam](https://github.com/duochou042004/Weather-Vietnam) | Weather app for Vietnamese cities | Expo (React Native), TypeScript |
+| | Project | What it is | Stack |
+|:-:|---|---|---|
+| ☔ | [**Downpour**](https://github.com/duochou042004/downpour) | A protocol-aware, crash-safe download engine for Linux and Windows: adaptive HTTP/2 and HTTP/3 scheduling, resume and crash-safe storage, 18 ADRs | Rust |
+| 🌦️ | [**Weather-Vietnam**](https://github.com/duochou042004/Weather-Vietnam) | A weather app for Vietnamese cities | Expo (React Native), TypeScript |
+| 🐉 | [**kali-setup**](https://github.com/duochou042004/kali-setup) | A one-line installer that sets up a developer workstation on Kali, Ubuntu or Debian | Bash |
 
-</details>
+## 🧭 Journey
 
-## 💼 Experience
+<img src="assets/timeline.svg" width="100%" alt="Journey: 2022, started a B.Eng. in IT at the University of Transport Ho Chi Minh City. December 2025, mobile development intern at IriTech. May 2026, Coffee POS. September 2026, ENG-LMS. 2026, B.Eng. curriculum complete with GPA 3.33 out of 4.0. Now, open to fresher backend and full-stack roles."/>
 
 **Mobile Application Development Intern**, [IriTech, Inc.](https://iritech.com) · *Dec 2025 – Apr 2026 · Ho Chi Minh City*
 
@@ -186,28 +137,23 @@ A **one-line installer** that turns a fresh Kali, Ubuntu or Debian machine into 
 
 ## 🤖 How I work
 
-I use **Claude Code** and **Codex** as pair programmers, not autopilots. I split each feature into small, well-defined tasks for the agents, then **review, test and integrate every change myself**. My larger projects follow the same discipline a team would: architecture decision records, gated *plan → build → review* loops, Conventional Commits and CI on every pull request.
+<img src="assets/workflow.svg" width="100%" alt="How I work: plan, split each feature into small tasks; delegate, Claude Code and Codex draft each task; review, I read every diff line by line; test, CI on every PR plus real-device checks; ship, Conventional Commits and a PR, then merge; and iterate."/>
+
+I use **Claude Code** and **Codex** as pair programmers, not autopilots: the agents draft, and I **review, test and integrate every change myself**. My larger projects follow the discipline a team would use: architecture decision records, gated *plan → build → review* loops, Conventional Commits and CI on every pull request.
 
 ## 📊 GitHub stats
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/duochou042004/duochou042004/output/stats-dark.svg"/>
-    <img src="https://raw.githubusercontent.com/duochou042004/duochou042004/output/stats.svg" alt="GitHub activity: public commits, pull requests and repositories" width="49%"/>
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/duochou042004/duochou042004/output/languages-dark.svg"/>
-    <img src="https://raw.githubusercontent.com/duochou042004/duochou042004/output/languages.svg" alt="Most used languages across public repositories" width="49%"/>
-  </picture>
-  <br/>
-  <sub>Self-generated daily by <a href="scripts/generate_cards.py">a small script</a> in this repository's <a href=".github/workflows/profile-cards.yml">GitHub Actions workflow</a>.</sub>
+  <img src="https://raw.githubusercontent.com/duochou042004/duochou042004/output/stats.svg" alt="GitHub activity: commits, pull requests and public repositories" width="49%"/>
+  <img src="https://raw.githubusercontent.com/duochou042004/duochou042004/output/languages.svg" alt="Most used languages across public repositories" width="49%"/>
 </div>
 
----
+<br/>
 
 <div align="center">
-
-**Hiring a fresher developer, or want to talk about a project?**<br/>
-I'm happy to chat: [duongchausky@gmail.com](mailto:duongchausky@gmail.com)
-
+  <a href="mailto:duongchausky@gmail.com"><img src="assets/footer.svg" width="100%" alt="Thanks for stopping by! Let's build something together. Email duongchausky@gmail.com"/></a>
+  <br/>
+  <sub>Hiring a fresher developer, or want to talk about a project? <a href="mailto:duongchausky@gmail.com">duongchausky@gmail.com</a></sub>
+  <br/><br/>
+  <sub>Every illustration on this page is a hand-built, animated SVG, generated by <a href="scripts/build_assets.py">build_assets.py</a>. The stats refresh daily through <a href=".github/workflows/profile-cards.yml">GitHub Actions</a>.</sub>
 </div>
