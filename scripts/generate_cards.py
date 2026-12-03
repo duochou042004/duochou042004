@@ -29,6 +29,8 @@ QUERY = """
 query($login: String!, $cursor: String) {
   user(login: $login) {
     createdAt
+    pullRequests { totalCount }
+    merged: pullRequests(states: MERGED) { totalCount }
     repositories(first: 100, after: $cursor, ownerAffiliations: OWNER,
                  isFork: false, privacy: PUBLIC) {
       totalCount
@@ -110,13 +112,13 @@ def fetch(login: str, token: str) -> dict:
             entry = langs.setdefault(name, {"size": 0, "color": edge["node"]["color"] or "#8b949e"})
             entry["size"] += edge["size"]
 
-    # Counted with the search API rather than the contribution calendar, so the
-    # numbers cover all public history, not only the last year's calendar.
-    who = f"author:{login} is:public"
+    # Counted from all public history rather than the contribution calendar.
+    # In Actions the repo-scoped GITHUB_TOKEN only sees public pull requests;
+    # a personal token run locally also counts private ones.
     return {
-        "commits": search_count(token, "commits", who),
-        "prs": search_count(token, "issues", f"{who} type:pr"),
-        "merged": search_count(token, "issues", f"{who} type:pr is:merged"),
+        "commits": search_count(token, "commits", f"author:{login} is:public"),
+        "prs": user["pullRequests"]["totalCount"],
+        "merged": user["merged"]["totalCount"],
         "repos": user["repositories"]["totalCount"],
         "stars": sum(r["stargazerCount"] for r in repos),
         "languages": sorted(langs.items(), key=lambda kv: kv[1]["size"], reverse=True),
