@@ -16,7 +16,6 @@ from __future__ import annotations
 import json
 import os
 import sys
-import urllib.parse
 import urllib.request
 from html import escape
 from pathlib import Path
@@ -25,22 +24,43 @@ from pathlib import Path
 EXCLUDED_LANGUAGES = {"Jupyter Notebook"}
 TOP_LANGUAGES = 8
 
-QUERY = """
-query($login: String!, $cursor: String) {
+# Everything is read from public repository data, which any token can see. This
+# matters in Actions: the repo-scoped GITHUB_TOKEN cannot see a user's pull
+# requests and the search API ignores its author: qualifier, and the profile's
+# contribution calendar is not used either.
+USER_QUERY = """
+query($login: String!) { user(login: $login) { id } }
+"""
+
+REPOS_QUERY = """
+query($login: String!, $uid: ID!, $cursor: String) {
   user(login: $login) {
-    createdAt
-    pullRequests { totalCount }
-    merged: pullRequests(states: MERGED) { totalCount }
-    repositories(first: 100, after: $cursor, ownerAffiliations: OWNER,
+    repositories(first: 50, after: $cursor, ownerAffiliations: OWNER,
                  isFork: false, privacy: PUBLIC) {
       totalCount
       pageInfo { hasNextPage endCursor }
       nodes {
+        name
         stargazerCount
+        pullRequests { totalCount }
         languages(first: 20, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name color } }
         }
+        defaultBranchRef {
+          target { ... on Commit { history(author: {id: $uid}) { totalCount } } }
+        }
       }
+    }
+  }
+}
+"""
+
+PRS_QUERY = """
+query($owner: String!, $name: String!, $cursor: String) {
+  repository(owner: $owner, name: $name) {
+    pullRequests(first: 100, after: $cursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes { merged author { login } }
     }
   }
 }
@@ -69,41 +89,49 @@ ICONS = {
     "star": "M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z",
 }
 
-
-def search_count(token: str, kind: str, query: str) -> int:
-    """Total hits of a REST search, e.g. ("commits", "author:x is:public")."""
-    url = f"https://api.github.com/search/{kind}?per_page=1&q={urllib.parse.quote(query)}"
-    req = urllib.request.Request(url, headers={
-        "Authorization": f"bearer {token}", "User-Agent": "profile-cards",
-        "Accept": "application/vnd.github+json",
-    })
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return int(json.load(resp)["total_count"])
-
-
-def graphql(token: str, variables: dict) -> dict:
+def graphql(token: str, query: str, variables: dict) -> dict:
     req = urllib.request.Request(
         "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": variables}).encode(),
+        data=json.dumps({"query": query, "variables": variables}).encode(),
         headers={"Authorization": f"bearer {token}", "User-Agent": "profile-cards"},
     )
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urllib.request.urlopen(req, timeout=60) as resp:
         payload = json.load(resp)
     if payload.get("errors"):
         raise SystemExit(f"GraphQL error: {payload['errors']}")
-    return payload["data"]["user"]
+    return payload["data"]
+
+
+def count_prs(token: str, owner: str, repo: str, login: str) -> tuple[int, int]:
+    """(opened, merged) pull requests authored by `login` in owner/repo."""
+    opened = merged = 0
+    cursor = None
+    while True:
+        conn = graphql(token, PRS_QUERY, {"owner": owner, "name": repo, "cursor": cursor})
+        conn = conn["repository"]["pullRequests"]
+        for pr in conn["nodes"]:
+            if (pr["author"] or {}).get("login", "").lower() == login.lower():
+                opened += 1
+                merged += pr["merged"]
+        if not conn["pageInfo"]["hasNextPage"]:
+            return opened, merged
+        cursor = conn["pageInfo"]["endCursor"]
 
 
 def fetch(login: str, token: str) -> dict:
-    user = graphql(token, {"login": login, "cursor": None})
-    repos = list(user["repositories"]["nodes"])
-    page = user["repositories"]["pageInfo"]
-    while page["hasNextPage"]:
-        nxt = graphql(token, {"login": login, "cursor": page["endCursor"]})
-        repos += nxt["repositories"]["nodes"]
-        page = nxt["repositories"]["pageInfo"]
+    uid = graphql(token, USER_QUERY, {"login": login})["user"]["id"]
+    repos, cursor, total = [], None, 0
+    while True:
+        conn = graphql(token, REPOS_QUERY, {"login": login, "uid": uid, "cursor": cursor})
+        conn = conn["user"]["repositories"]
+        repos += conn["nodes"]
+        total = conn["totalCount"]
+        if not conn["pageInfo"]["hasNextPage"]:
+            break
+        cursor = conn["pageInfo"]["endCursor"]
 
     langs: dict[str, dict] = {}
+    commits = prs = merged = 0
     for repo in repos:
         for edge in repo["languages"]["edges"]:
             name = edge["node"]["name"]
@@ -111,15 +139,18 @@ def fetch(login: str, token: str) -> dict:
                 continue
             entry = langs.setdefault(name, {"size": 0, "color": edge["node"]["color"] or "#8b949e"})
             entry["size"] += edge["size"]
+        branch = repo["defaultBranchRef"]
+        if branch:
+            commits += branch["target"]["history"]["totalCount"]
+        if repo["pullRequests"]["totalCount"]:
+            o, m = count_prs(token, login, repo["name"], login)
+            prs, merged = prs + o, merged + m
 
-    # Counted from all public history rather than the contribution calendar.
-    # In Actions the repo-scoped GITHUB_TOKEN only sees public pull requests;
-    # a personal token run locally also counts private ones.
     return {
-        "commits": search_count(token, "commits", f"author:{login} is:public"),
-        "prs": user["pullRequests"]["totalCount"],
-        "merged": user["merged"]["totalCount"],
-        "repos": user["repositories"]["totalCount"],
+        "commits": commits,
+        "prs": prs,
+        "merged": merged,
+        "repos": total,
         "stars": sum(r["stargazerCount"] for r in repos),
         "languages": sorted(langs.items(), key=lambda kv: kv[1]["size"], reverse=True),
     }
@@ -146,8 +177,8 @@ def frame(theme: dict, title: str, body: str) -> str:
 
 def stats_card(data: dict, theme: dict) -> str:
     rows = [
-        ("commit", "Public commits", data["commits"]),
-        ("pr", "Pull requests opened", data["prs"]),
+        ("commit", "Commits", data["commits"]),
+        ("pr", "Pull requests", data["prs"]),
         ("merge", "Pull requests merged", data["merged"]),
         ("repo", "Public repositories", data["repos"]),
     ]
