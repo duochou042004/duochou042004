@@ -70,6 +70,6 @@ Then pick the next item in [BACKLOG.md](BACKLOG.md) (B1 is done). To learn the p
 
 ## Open questions for the owner
 
-- None blocking B1.
+- None open for the backlog's next items, except as noted below.
 - B2 needs an OK to push to `coffee-pos` and `cuoiky`.
 - B4 is parked until the owner brings it up.

@@ -94,8 +94,9 @@ internship is the only professional experience, so it should come early.
 - The illustration shows no IriTech branding, and nothing resembling the
   company's internal app.
 
-**Consequences.** See the BACKLOG.md item B1 for the spec. Built as
-`hero_experience()` → `assets/experience-iritech.svg`.
+**Consequences.** Built as `hero_experience()` → `assets/experience-iritech.svg`
+(commit `250a69b`). The full B1 spec was removed from BACKLOG.md when it was
+done; read it with `git show c3bdcc3:docs/BACKLOG.md`.
 
 ## D8: Privacy and account boundaries (2026-12-03)
 
