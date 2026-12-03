@@ -1,7 +1,7 @@
 # Handover: state as of 2026-12-03
 
 You are picking up a finished, live profile. The next phase is adding to it,
-not repairing it. Read this page, then [BACKLOG.md](BACKLOG.md) item B1.
+not repairing it. Read this page, then [BACKLOG.md](BACKLOG.md).
 
 ## What exists and works
 
@@ -13,8 +13,9 @@ Live at <https://github.com/duochou042004>, from top to bottom:
 | Badges | Email, location, GitLab, "open to fresher roles" | README |
 | 👋 Intro | Degree, internship, stack, current project, AI-assisted workflow | README |
 | 🧰 Tech stack | Six categories of floating icons | `tech_stack()`, `STACK` |
+| 💼 Experience | The IriTech internship: an Android iris-capture scene beside the role, dates, three bullets and badges | `hero_experience()` + README |
 | 🚀 Featured projects | 2×2 cards: Coffee POS, ENG-LMS, Smart Parking (`cuoiky`), Messaging (`Social-development`), each with its own animated scene | `hero_*()` + README |
-| 🧭 Journey | Six-milestone timeline with a travelling light, then the IriTech role as text (moving out in B1) | `timeline()` + README |
+| 🧭 Journey | Six-milestone timeline with a travelling light (the timeline only, since B1) | `timeline()` |
 | 🤖 How I work | Plan → Delegate → Review → Test → Ship loop | `workflow()` |
 | 📊 GitHub stats | Stats and languages cards, regenerated daily | `generate_cards.py` → `output` branch |
 | Footer | Waves, a thank-you line, a mailto link | `footer()` |
@@ -60,7 +61,7 @@ python3 scripts/build_assets.py && python3 scripts/check_assets.py   # expect: a
 scripts/snapshot.sh /tmp/snap                                         # look at the PNGs
 ```
 
-Then do B1 in [BACKLOG.md](BACKLOG.md). To learn the patterns, read
+Then pick the next item in [BACKLOG.md](BACKLOG.md) (B1 is done). To learn the patterns, read
 `hero_parking()` in `build_assets.py`, the closest existing example of a
 "device + detection + success" scene.
 

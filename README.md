@@ -26,6 +26,34 @@ I'm an Information Technology engineer from **Ho Chi Minh City**. I've finished 
 
 <img src="assets/tech-stack.svg" width="100%" alt="Tech stack. Languages: C#, Java, TypeScript, JavaScript, SQL, Bash. Backend: ASP.NET Core, EF Core, Spring Boot, Hibernate, SignalR, REST APIs. Frontend: React, Vite, Tailwind, Bootstrap, HTML5, CSS. Databases: SQL Server, PostgreSQL, MongoDB, SQLite. Mobile: Android SDK, Android Studio, Material Design, Gradle. DevOps and tools: Git, GitHub Actions, GitLab, Docker, Podman, Linux, Postman."/>
 
+## 💼 Experience
+
+<table>
+  <tr>
+    <td width="45%" valign="top">
+
+<a href="https://iritech.com"><img src="assets/experience-iritech.svg" width="100%" alt="Internship illustration: an Android phone captures an iris, focus rings close in, a scan completes and the status turns to a green match"/></a>
+
+</td>
+    <td valign="top">
+
+### Mobile Application Development Intern
+
+[IriTech, Inc.](https://iritech.com) · *Dec 2025 – Apr 2026 · Ho Chi Minh City*
+
+- Built features in **Java** for an internal Android app based on the company's iris-recognition technology, working to company requirements under a team lead.
+- Integrated the company's **iris-capture SDK** into the app's workflows.
+- Worked in the team's Git workflow: took requirements from the lead, delivered features, revised them after review and tested them on real devices.
+
+<img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java"/>
+<img src="https://img.shields.io/badge/Android-34A853?style=flat-square&logo=android&logoColor=white" alt="Android"/>
+<img src="https://img.shields.io/badge/Android%20Studio-3DDC84?style=flat-square&logo=androidstudio&logoColor=white" alt="Android Studio"/>
+<img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git"/>
+
+</td>
+  </tr>
+</table>
+
 ## 🚀 Featured projects
 
 <table>
@@ -120,12 +148,6 @@ A chat app where every message, edit and reaction arrives **instantly**, pushed 
 ## 🧭 Journey
 
 <img src="assets/timeline.svg" width="100%" alt="Journey: 2022, started a B.Eng. in IT at the University of Transport Ho Chi Minh City. December 2025, mobile development intern at IriTech. May 2026, Coffee POS. September 2026, ENG-LMS. 2026, B.Eng. curriculum complete with GPA 3.33 out of 4.0. Now, open to fresher backend and full-stack roles."/>
-
-**Mobile Application Development Intern**, [IriTech, Inc.](https://iritech.com) · *Dec 2025 – Apr 2026 · Ho Chi Minh City*
-
-- Built features in **Java** for an internal Android app based on the company's iris-recognition technology, working to company requirements under a team lead.
-- Integrated the company's **iris-capture SDK** into the app's workflows.
-- Worked in the team's Git workflow: took requirements from the lead, delivered features, revised them after review and tested them on real devices.
 
 ## 🤖 How I work
 

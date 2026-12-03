@@ -46,6 +46,18 @@ started it, and every illustration now follows the same look. The goal is
      `opacity="1"`;
    - `check_assets.py` fails on `<text opacity="0">`, and on any group of text
      layers where none is visible.
+   - A purely decorative effect with no text (the experience card's scan line)
+     may start at `opacity="0"`, as long as the static frame reads as complete
+     without it.
+   - **Story loops** (`hero_experience()` is the model): give every moving part
+     the same duration and the same negative delay, make the base attributes
+     the end state ("Match ✓", full bar), and pick the delay so the loop starts
+     inside that end state's hold. Static renderers and the first animated
+     frame then show the same scene, and the parts stay in sync.
+   - **Swapping two text layers** (Scanning… → Match): give both `<g>` the same
+     `class` (the checker groups layers by the exact class string) and pick
+     each one's keyframes with an inline `style="animation-name: …"`. Let the
+     fades overlap, or there is a moment with neither layer visible.
 2. **`@media (prefers-reduced-motion: reduce)` turns everything off.** It is in
    `BASE_CSS`, so every `panel()` gets it automatically.
 3. **Pure CSS keyframes inside the SVG.** No SMIL, no script, no external CSS.
@@ -65,7 +77,7 @@ started it, and every illustration now follows the same look. The goal is
 ## README conventions
 
 - `##` sections, each with one emoji. The order is:
-  intro → tech stack → experience (planned) → featured projects → journey → how I
+  intro → tech stack → experience → featured projects → journey → how I
   work → stats → footer.
 - English, with British spelling ("licence", "programme"). Plain and concrete:
   say what the thing does, avoid hype words. "Xin chào" in the intro is the one

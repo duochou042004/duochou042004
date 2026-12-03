@@ -18,6 +18,7 @@ Usage:  python3 scripts/build_assets.py
 
 from __future__ import annotations
 
+import math
 import random
 import re
 import urllib.request
@@ -496,6 +497,108 @@ def hero_parking() -> str:
                  css=css, glows=((C["green"], .20, .2, .3), (C["dotnet"], .30, 1, 1)))
 
 
+def hero_experience() -> str:
+    """Internship: a generic Android phone capturing an iris, ending in a match.
+
+    No employer branding and nothing modelled on the real app (AGENTS.md, D7).
+    One 8 s story loop shared by every moving part: the focus rings close in,
+    the scan line sweeps, the bar fills, then the chip turns to a green match.
+    The base attributes are that success state, and the shared negative delay
+    (-5.6 s = 70 %) starts the loop inside the success hold, so static
+    renderers and the first animated frame show the same complete scene.
+    """
+    W = HERO_W
+    cx, cy = 96, 122          # iris centre on the phone screen
+    loop = "8s ease-in-out -5.6s infinite"
+    spokes = "".join(
+        f'<line x1="{cx + 7.5 * dx:.2f}" y1="{cy + 7.5 * dy:.2f}" x2="{cx + 15 * dx:.2f}" y2="{cy + 15 * dy:.2f}"/>'
+        for dx, dy in ((math.cos(a), math.sin(a)) for a in (i * math.pi / 8 for i in range(16))))
+    corners = (f'<path d="M52 104 v-10 h12"/><path d="M128 94 h12 v10"/>'
+               f'<path d="M140 140 v10 h-12"/><path d="M64 150 h-12 v-10"/>')
+    phone = f"""
+  <rect x="36" y="50" width="120" height="190" rx="18" fill="#0a0e13" stroke="{C['border']}" stroke-width="1.5"/>
+  <rect x="44" y="64" width="104" height="166" rx="8" fill="{C['bg1']}" stroke="{C['raised']}"/>
+  <circle cx="96" cy="57.5" r="2.5" fill="{C['raised']}"/>
+  <path d="M{cx - 40} {cy} Q{cx} {cy - 46} {cx + 40} {cy} Q{cx} {cy + 46} {cx - 40} {cy} Z"
+        fill="{C['soft']}" fill-opacity=".12" stroke="{C['soft']}" stroke-width="1.5"/>
+  <circle cx="{cx}" cy="{cy}" r="16" fill="{C['blue']}" fill-opacity=".3" stroke="{C['blue']}" stroke-width="1.5"/>
+  <g stroke="{C['blue']}" stroke-width="1" stroke-opacity=".55">{spokes}</g>
+  <circle cx="{cx}" cy="{cy}" r="11" fill="none" stroke="{C['blue']}" stroke-opacity=".6"/>
+  <circle cx="{cx}" cy="{cy}" r="6" fill="{C['bg0']}"/>
+  <circle cx="{cx + 4}" cy="{cy - 5}" r="2.2" fill="#fff" fill-opacity=".85"/>
+  <circle class="ring r1" cx="{cx}" cy="{cy}" r="21" fill="none" stroke="{C['green']}" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <circle class="ring r2" cx="{cx}" cy="{cy}" r="27" fill="none" stroke="{C['green']}" stroke-width="1" stroke-opacity=".6"/>
+  <g class="frame" fill="none" stroke="{C['green']}" stroke-width="2.5" stroke-linecap="round">{corners}</g>
+  <rect class="scan" x="56" y="98" width="80" height="2" rx="1" fill="{C['blue']}" opacity="0"/>
+  <rect x="56" y="164" width="80" height="5" rx="2.5" fill="{C['raised']}"/>
+  <rect class="bar" x="56" y="164" width="80" height="5" rx="2.5" fill="{C['green']}"/>
+  <g class="chip" style="animation-name: chipS" opacity="0">
+    <rect x="56" y="180" width="80" height="24" rx="12" fill="#0d2240" stroke="#58a6ff66"/>
+    <text class="mono" x="96" y="196" font-size="11" fill="{C['blue']}" text-anchor="middle">Scanning…</text>
+  </g>
+  <g class="chip" style="animation-name: chipM">
+    <rect x="56" y="180" width="80" height="24" rx="12" fill="#12261a" stroke="#2ea04366"/>
+    {check(66, 187, C['green'])}<text class="mono" x="82" y="196" font-size="11" fill="{C['green']}">Match</text>
+  </g>
+  <rect x="80" y="219" width="32" height="3" rx="1.5" fill="{C['border']}"/>"""
+
+    rows = ["Java · Android SDK", "iris-capture SDK integrated", "review → revise → ship", "tested on real devices"]
+    side = [f'<text class="mono" x="180" y="64" font-size="10.5" letter-spacing="1" fill="{C["soft"]}">'
+            f'INTERNSHIP · DEC 2025 – APR 2026</text>',
+            f'<text class="sans" x="180" y="88" font-size="15" font-weight="700" fill="{C["text"]}">'
+            f'Android · iris recognition</text>']
+    for i, label in enumerate(rows):
+        y = 104 + i * 30
+        side.append(f'<rect x="180" y="{y}" width="280" height="24" rx="6" fill="{C["card"]}" stroke="{C["border"]}"/>'
+                    f'<g class="tick" style="animation-delay: {-5.6 + .3 * i:.1f}s">{check(190, y + 7, C["green"])}</g>'
+                    f'<text class="mono" x="210" y="{y + 16}" font-size="11.5" fill="{C["soft"]}">{escape(label)}</text>')
+
+    b, g = C["blue"], C["green"]
+    css = f"""
+    .ring {{ animation: focus {loop}; transform-box: fill-box; transform-origin: center; }}
+    .r2 {{ animation-delay: -5.4s; }}
+    @keyframes focus {{
+      0% {{ transform: scale(1.8); opacity: .3; stroke: {b}; }}
+      45% {{ transform: scale(1); opacity: 1; stroke: {b}; }}
+      52%, 90% {{ transform: scale(1); opacity: 1; stroke: {g}; }}
+      100% {{ transform: scale(1.8); opacity: .3; stroke: {b}; }}
+    }}
+    .frame {{ animation: frame {loop}; }}
+    @keyframes frame {{ 0%, 46% {{ stroke: {b}; }} 52%, 90% {{ stroke: {g}; }} 96%, 100% {{ stroke: {b}; }} }}
+    .scan {{ animation: scan {loop}; }}
+    @keyframes scan {{
+      0% {{ transform: translateY(0); opacity: 0; }}
+      4% {{ opacity: .9; }}
+      22% {{ transform: translateY(46px); }}
+      42% {{ transform: translateY(0); opacity: .9; }}
+      47%, 100% {{ transform: translateY(0); opacity: 0; }}
+    }}
+    .bar {{ animation: bar {loop}; transform-box: fill-box; transform-origin: left center; }}
+    @keyframes bar {{
+      0% {{ transform: scaleX(0); fill: {b}; }}
+      45% {{ transform: scaleX(1); fill: {b}; }}
+      52%, 90% {{ transform: scaleX(1); fill: {g}; opacity: 1; }}
+      95% {{ transform: scaleX(1); fill: {g}; opacity: 0; }}
+      96% {{ transform: scaleX(0); fill: {b}; opacity: 0; }}
+      100% {{ transform: scaleX(0); fill: {b}; opacity: 1; }}
+    }}
+    .chip {{ animation: none 8s ease-in-out -5.6s infinite; transform-box: fill-box; transform-origin: center; }}
+    @keyframes chipS {{ 0%, 46% {{ opacity: 1; }} 50%, 91% {{ opacity: 0; }} 96%, 100% {{ opacity: 1; }} }}
+    @keyframes chipM {{
+      0%, 46% {{ opacity: 0; transform: scale(1); }}
+      50% {{ opacity: 1; transform: scale(1.1); }}
+      55%, 90% {{ opacity: 1; transform: scale(1); }}
+      94%, 100% {{ opacity: 0; transform: scale(1); }}
+    }}
+    .tick {{ animation: tick {loop}; transform-box: fill-box; transform-origin: center; }}
+    @keyframes tick {{ 0%, 54% {{ transform: scale(1); }} 58% {{ transform: scale(1.4); }} 62%, 100% {{ transform: scale(1); }} }}
+"""
+    body = f"  {chrome(W, 'android-app — iris capture')}{phone}\n  {''.join(side)}"
+    return panel(W, HERO_H, body,
+                 label="Internship: an Android phone captures an iris, the scan completes and the status shows a match",
+                 css=css, glows=((C["blue"], .24, .1, .2), (C["green"], .20, 1, 1)))
+
+
 # --------------------------------------------------------------- timeline ---
 
 def timeline() -> str:
@@ -618,6 +721,7 @@ def footer() -> str:
 def main() -> None:
     write("banner.svg", banner())
     write("tech-stack.svg", tech_stack())
+    write("experience-iritech.svg", hero_experience())
     write("project-coffee-pos.svg", hero_coffee())
     write("project-eng-lms.svg", hero_lms())
     write("project-messaging.svg", hero_chat())

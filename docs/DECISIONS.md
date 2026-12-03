@@ -80,7 +80,7 @@ contribution graphs, trophies, or anything else built on the calendar.
 
 **Decision.** Remove it, and don't re-add a list of minor repos.
 
-## D7: Experience gets its own section, before Featured projects (2026-12-03, agreed, not yet built)
+## D7: Experience gets its own section, before Featured projects (2026-12-03, agreed; built in B1)
 
 **Context.** The IriTech internship sat as plain text under the Journey
 timeline. Visitors saw the animation and missed the role. For a fresher, the
@@ -94,7 +94,8 @@ internship is the only professional experience, so it should come early.
 - The illustration shows no IriTech branding, and nothing resembling the
   company's internal app.
 
-**Consequences.** See the BACKLOG.md item B1 for the spec.
+**Consequences.** See the BACKLOG.md item B1 for the spec. Built as
+`hero_experience()` → `assets/experience-iritech.svg`.
 
 ## D8: Privacy and account boundaries (2026-12-03)
 

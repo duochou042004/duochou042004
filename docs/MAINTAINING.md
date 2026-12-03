@@ -61,9 +61,21 @@ Do this before every push. `main` is live the moment you push.
 1. `python3 scripts/build_assets.py && python3 scripts/check_assets.py`
 2. `scripts/snapshot.sh /tmp/snap`, then **look at** the PNGs you touched. They
    show the static frame: nothing blank, clipped or overlapping.
-3. Look at the animation itself. Open the SVG directly in a browser (each SVG is
-   self-contained), or a quick HTML page that `<img>`-embeds it at its real size.
-   Watch a full cycle: the longest is 16 s (banner taglines).
+3. Look at the animation itself. Watch a full cycle: the longest is 16 s
+   (banner taglines).
+   - Serve the files over localhost; agent browsers may refuse `file://` or
+     show it as a still image:
+     `python3 -m http.server 8765 --bind 127.0.0.1 --directory assets`, then open
+     `http://127.0.0.1:8765/<name>.svg`.
+   - Opened directly (not through `<img>`), the SVG's animations are scriptable,
+     so you can freeze any moment of the loop and check the loop point:
+     `document.getAnimations().forEach(a => { a.pause(); a.currentTime = 2400; })`.
+     `currentTime` is in ms on the page timeline, so negative delays are
+     already applied.
+   - To preview the whole README as GitHub renders it, before pushing:
+     `gh api markdown -f mode=gfm -f context=duochou042004/duochou042004 -F text=@README.md > body.html`,
+     wrap it in a page next to a copy of `assets/`, and serve that folder the
+     same way. Check a phone width (375 px) too.
 4. Commit, push, then open <https://github.com/duochou042004> (or
    `https://github.com/duochou042004/duochou042004` for the same README) and:
    - count broken images: in the page's dev console, run

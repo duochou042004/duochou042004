@@ -24,6 +24,12 @@ this list before touching the SVGs or the workflows.
 - **Fix:** base attributes are always the visible state; use negative
   `animation-delay` to start mid-cycle.
 
+**A CSS `transform` replaces the element's `transform` attribute.**
+- `check()` positions its path with `transform="translate(…) scale(…)"`.
+- Animating `transform` on that same path (a pop) throws the attribute away,
+  and the check jumps to the canvas origin.
+- **Fix:** wrap it in a `<g>` and animate the group (the experience card's `.tick`).
+
 **Multi-path icons need every path.** The Octicon `eye-24` has two `<path>`s.
 Taking only the first showed a lone dot. Use `all_paths()` for Octicons.
 
@@ -69,6 +75,14 @@ was fixed in commit `703938f`. The failure in the run history is expected.
 ## Repo hygiene
 
 **`__pycache__/` was committed once by accident.** `.gitignore` now covers it.
+
+**The Playwright MCP writes a `.playwright-mcp/` log folder into the repo
+root.** `.gitignore` covers it; don't commit it.
+
+**At phone width the two-column tables get small.** On a 375 px screen, an
+illustration in a 45–50 % cell is about 125–160 px wide, so its smallest
+text is no longer legible. The README text beside it stays readable. This is
+accepted for now; if the owner wants it, the fix is a stacked layout.
 
 **The old username.**
 - The owner renamed `tduo1404pty1802` → `duochou042004`.
